@@ -1,10 +1,33 @@
-<p style="color: green"><%= notice %></p>
+<div class="bg-white min-h-screen">
+  <nav class="max-w-3xl mx-auto px-4 py-8 flex justify-between items-center">
+    <%= link_to '← На головну', posts_path, class: "text-gray-500 hover:text-black transition" %>
+    <div class="space-x-4">
+      <%= link_to 'Редагувати', edit_post_path(@post), class: "text-indigo-600 font-medium" %>
+    </div>
+  </nav>
 
-<%= render @post %>
+  <article class="max-w-3xl mx-auto px-4 pb-20">
+    <img src="https://picsum.photos/seed/<%= @post.id %>/1200/600" class="w-full h-80 object-cover rounded-3xl mb-10 shadow-lg" alt="Cover">
+    
+    <header class="mb-10 text-center">
+      <span class="text-indigo-600 font-bold uppercase tracking-widest text-xs">Software Engineering</span>
+      <h1 class="text-4xl md:text-5xl font-black text-gray-900 mt-4 mb-6"><%= @post.title %></h1>
+      <div class="flex justify-center items-center text-gray-400 text-sm">
+        <span><%= @post.created_at.strftime("%B %d, %Y") %></span>
+        <span class="mx-3">•</span>
+        <span>Валовий Андрій</span>
+      </div>
+    </header>
 
-<div>
-  <%= link_to "Edit this post", edit_post_path(@post) %> |
-  <%= link_to "Back to posts", posts_path %>
+    <div class="prose prose-indigo lg:prose-xl mx-auto text-gray-700 leading-relaxed">
+      <p class="text-xl font-medium text-gray-900 mb-8 italic border-l-4 border-indigo-500 pl-6">
+        <%= @post.summary %>
+      </p>
+      <div class="whitespace-pre-wrap"><%= @post.body %></div>
+    </div>
 
-  <%= button_to "Destroy this post", @post, method: :delete %>
+    <footer class="mt-16 pt-8 border-t border-gray-100 flex justify-center">
+      <%= button_to 'Видалити статтю', @post, method: :delete, data: { confirm: 'Ви впевнені?' }, class: "text-red-400 hover:text-red-600 text-sm transition" %>
+    </footer>
+  </article>
 </div>

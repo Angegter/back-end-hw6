@@ -1,9 +1,8 @@
-<%= form_with(model: post) do |form| %>
+<%= form_with(model: post, class: "space-y-6") do |form| %>
   <% if post.errors.any? %>
-    <div style="color: red">
-      <h2><%= pluralize(post.errors.count, "error") %> prohibited this post from being saved:</h2>
-
-      <ul>
+    <div class="bg-red-50 p-4 rounded-xl text-red-700 mb-6">
+      <h2 class="font-bold"><%= pluralize(post.errors.count, "error") %> заважають збереженню:</h2>
+      <ul class="list-disc ml-5">
         <% post.errors.each do |error| %>
           <li><%= error.full_message %></li>
         <% end %>
@@ -12,26 +11,21 @@
   <% end %>
 
   <div>
-    <%= form.label :title, style: "display: block" %>
-    <%= form.text_field :title %>
+    <%= form.label :title, "Назва статті", class: "block text-sm font-bold text-gray-700 mb-2" %>
+    <%= form.text_field :title, class: "w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition" %>
   </div>
 
   <div>
-    <%= form.label :summary, style: "display: block" %>
-    <%= form.text_field :summary %>
+    <%= form.label :summary, "Короткий опис", class: "block text-sm font-bold text-gray-700 mb-2" %>
+    <%= form.text_field :summary, class: "w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition" %>
   </div>
 
   <div>
-    <%= form.label :body, style: "display: block" %>
-    <%= form.textarea :body %>
+    <%= form.label :body, "Текст статті", class: "block text-sm font-bold text-gray-700 mb-2" %>
+    <%= form.text_area :body, rows: 10, class: "w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition" %>
   </div>
 
-  <div>
-    <%= form.label :image_url, style: "display: block" %>
-    <%= form.text_field :image_url %>
-  </div>
-
-  <div>
-    <%= form.submit %>
+  <div class="pt-4 text-center">
+    <%= form.submit "Зберегти публікацію", class: "bg-indigo-600 text-white px-10 py-3 rounded-full font-bold hover:bg-indigo-700 shadow-lg shadow-indigo-200 transition cursor-pointer" %>
   </div>
 <% end %>

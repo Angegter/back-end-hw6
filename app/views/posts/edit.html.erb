@@ -1,12 +1,7 @@
-<% content_for :title, "Editing post" %>
-
-<h1>Editing post</h1>
-
-<%= render "form", post: @post %>
-
-<br>
-
-<div>
-  <%= link_to "Show this post", @post %> |
-  <%= link_to "Back to posts", posts_path %>
+<div class="max-w-2xl mx-auto py-16 px-4">
+  <div class="text-center mb-10">
+    <h1 class="text-3xl font-black text-gray-900">Редагування</h1>
+    <%= link_to 'Назад до перегляду', @post, class: "text-gray-400 hover:text-black text-sm" %>
+  </div>
+  <%= render "form", post: @post %>
 </div>
